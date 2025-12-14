@@ -1,0 +1,868 @@
+/* ========================================
+   SEARCH BAR COMPONENT - CYBER NEON THEME
+   ======================================== */
+.search-container {
+  padding: var(--space-12) var(--space-8);
+  max-width: 1200px;
+  margin: 0 auto;
+  animation: fadeIn 1s ease-out;
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   SEARCH FORM - NEON CONTAINER
+   ======================================== */
+.search-form {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  padding: var(--space-6);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  transition: all var(--transition-slow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Neon Glow Border */
+.search-form::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon-rainbow);
+  border-radius: var(--radius-2xl);
+  opacity: 0;
+  filter: blur(15px);
+  z-index: -1;
+  transition: opacity var(--transition-slow);
+}
+
+.search-form:hover::before {
+  opacity: 0.4;
+  animation: formGlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes formGlowPulse {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.search-form:hover {
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.5),
+    0 25px 50px rgba(168, 85, 247, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.search-form:focus-within {
+  border-color: var(--color-secondary-500);
+  box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.4),
+    0 0 60px rgba(236, 72, 153, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.search-form:focus-within::before {
+  opacity: 0.5;
+}
+
+/* ========================================
+   BRAND LOGO FILTER BAR - PRO DESIGN
+   ======================================== */
+.brand-filter-bar {
+  margin-bottom: var(--space-8);
+  padding: var(--space-6);
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-radius: var(--radius-2xl);
+  box-shadow:
+    0 0 0 2px rgba(168, 85, 247, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-filter-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-mesh);
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+.filter-title {
+  margin: 0 0 var(--space-4) 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-extrabold);
+  color: var(--color-dark-900);
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: var(--gradient-neon-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.brand-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-4);
+  position: relative;
+  z-index: 1;
+}
+
+.brand-logo-btn {
+  background: linear-gradient(135deg, rgba(39, 39, 42, 0.9) 0%, rgba(24, 24, 27, 0.95) 100%);
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Neon glow effect */
+.brand-logo-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon-rainbow);
+  border-radius: var(--radius-xl);
+  opacity: 0;
+  filter: blur(15px);
+  z-index: -1;
+  transition: opacity 0.4s ease;
+}
+
+.brand-logo-btn:hover::before {
+  opacity: 0.6;
+  animation: brandGlowPulse 2s ease-in-out infinite;
+}
+
+@keyframes brandGlowPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.brand-logo-btn:hover {
+  transform: translateY(-8px) scale(1.05);
+  border-color: var(--color-primary-500);
+  box-shadow:
+    0 0 30px rgba(168, 85, 247, 0.6),
+    0 15px 35px rgba(168, 85, 247, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.brand-logo-btn:active {
+  transform: translateY(-4px) scale(1.02);
+}
+
+/* Active state */
+.brand-logo-btn.active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+  border-color: var(--color-primary-500);
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.3),
+    0 0 40px rgba(168, 85, 247, 0.7),
+    0 15px 35px rgba(168, 85, 247, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateY(-8px) scale(1.08);
+}
+
+.brand-logo-btn.active::before {
+  opacity: 0.8;
+  animation: brandGlowPulse 1.5s ease-in-out infinite;
+}
+
+.brand-logo-btn img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: brightness(0.95) contrast(1.1);
+  transition: all 0.3s ease;
+}
+
+.brand-logo-btn:hover img {
+  filter: brightness(1.1) contrast(1.2) drop-shadow(0 0 10px rgba(168, 85, 247, 0.5));
+  transform: scale(1.1);
+}
+
+.brand-logo-btn.active img {
+  filter: brightness(1.2) contrast(1.3) drop-shadow(0 0 15px rgba(168, 85, 247, 0.8));
+  transform: scale(1.15);
+  animation: logoBounce 0.6s ease;
+}
+
+@keyframes logoBounce {
+
+  0%,
+  100% {
+    transform: scale(1.15);
+  }
+
+  50% {
+    transform: scale(1.25);
+  }
+}
+
+.brand-name {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-extrabold);
+  color: var(--color-dark-700);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.2);
+}
+
+.brand-logo-btn:hover .brand-name {
+  color: var(--color-dark-900);
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
+}
+
+.brand-logo-btn.active .brand-name {
+  color: white;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.8);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .brand-logos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .brand-logo-btn img {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-logos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .brand-filter-bar {
+    padding: var(--space-4);
+  }
+
+  .filter-title {
+    font-size: var(--font-size-base);
+  }
+}
+
+/* ========================================
+   SEARCH INPUT - NEON GLOW
+   ======================================== */
+.search-input-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: var(--space-5);
+  color: var(--color-dark-600);
+  pointer-events: none;
+  z-index: 1;
+  transition: all var(--transition-base);
+  filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.3));
+}
+
+.search-input:focus~.search-icon {
+  color: var(--color-primary-400);
+  transform: scale(1.15);
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.8));
+}
+
+.search-input {
+  flex: 1;
+  padding: var(--space-4) var(--space-6) var(--space-4) 3.5rem;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-medium);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  border-radius: var(--radius-xl);
+  background: rgba(39, 39, 42, 0.8);
+  color: var(--color-dark-900);
+  transition: all var(--transition-base);
+  outline: none;
+}
+
+.search-input:hover {
+  background: rgba(39, 39, 42, 0.95);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.search-input:focus {
+  border-color: var(--color-primary-500);
+  background: rgba(39, 39, 42, 1);
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15),
+    0 0 30px rgba(168, 85, 247, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
+}
+
+.search-input::placeholder {
+  color: var(--color-dark-500);
+  font-weight: var(--font-normal);
+}
+
+/* Clear Button - Neon */
+.clear-button {
+  position: absolute;
+  right: var(--space-4);
+  background: transparent;
+  border: none;
+  color: var(--color-dark-600);
+  cursor: pointer;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-base);
+  z-index: 2;
+}
+
+.clear-button:hover {
+  background: rgba(168, 85, 247, 0.2);
+  color: var(--color-primary-400);
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.4);
+}
+
+.clear-button:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* ========================================
+   SEARCH BUTTON - NEON GLOW
+   ======================================== */
+.search-button {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-black);
+  color: white;
+  background: var(--gradient-neon-purple);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.5),
+    0 10px 20px rgba(168, 85, 247, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.search-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.search-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 40px rgba(236, 72, 153, 0.7),
+    0 15px 30px rgba(236, 72, 153, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background-position: 100% 0;
+  border-color: var(--color-secondary-500);
+}
+
+.search-button:hover::before {
+  opacity: 1;
+}
+
+.search-button:active {
+  transform: translateY(-1px);
+}
+
+.search-button svg {
+  transition: transform var(--transition-base);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.search-button:hover svg {
+  transform: scale(1.15) rotate(15deg);
+}
+
+/* ========================================
+   RESULTS INFO
+   ======================================== */
+.results-info {
+  text-align: center;
+  color: var(--color-dark-700);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--space-6);
+  animation: slideInUp 0.5s ease-out;
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESULTS CONTAINER
+   ======================================== */
+.results-container {
+  animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   AUTO GRID
+   ======================================== */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-6);
+}
+
+/* ========================================
+   AUTO CARD - NEON DESIGN
+   ======================================== */
+.auto-card {
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  border: 2px solid rgba(168, 85, 247, 0.2);
+  transition: all var(--transition-slow);
+  animation: fadeInCard 0.5s ease-out backwards;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.1),
+    0 10px 30px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+@keyframes fadeInCard {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Neon Glow on Hover */
+.auto-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: var(--gradient-neon-rainbow);
+  border-radius: var(--radius-2xl);
+  opacity: 0;
+  filter: blur(15px);
+  z-index: -1;
+  transition: opacity var(--transition-slow);
+}
+
+.auto-card:hover::before {
+  opacity: 0.5;
+  animation: cardNeonPulse 2s ease-in-out infinite;
+}
+
+@keyframes cardNeonPulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.auto-card:hover {
+  transform: translateY(-12px) rotateX(3deg);
+  border-color: var(--color-primary-500);
+  box-shadow: 0 0 0 2px var(--color-primary-500),
+    0 20px 50px rgba(168, 85, 247, 0.5),
+    0 0 60px rgba(236, 72, 153, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ========================================
+   CARD HEADER
+   ======================================== */
+.auto-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-4);
+}
+
+.auto-badge {
+  background: var(--gradient-neon-purple);
+  color: white;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-black);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: badgeGlow 2s ease-in-out infinite;
+  border: 1px solid rgba(168, 85, 247, 0.5);
+}
+
+@keyframes badgeGlow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.8),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  }
+}
+
+.auto-availability {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-accent-lime);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-semibold);
+  text-shadow: 0 0 10px rgba(132, 204, 22, 0.5);
+}
+
+.auto-availability svg {
+  filter: drop-shadow(0 0 5px rgba(132, 204, 22, 0.6));
+  animation: iconGlow 2s ease-in-out infinite;
+}
+
+@keyframes iconGlow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 5px rgba(132, 204, 22, 0.6));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 10px rgba(132, 204, 22, 0.9));
+  }
+}
+
+.auto-availability.low-stock {
+  color: var(--color-accent-orange);
+  text-shadow: 0 0 10px rgba(251, 146, 60, 0.5);
+}
+
+.auto-availability.low-stock svg {
+  filter: drop-shadow(0 0 5px rgba(251, 146, 60, 0.6));
+}
+
+/* ========================================
+   CARD CONTENT
+   ======================================== */
+.auto-model {
+  color: var(--color-dark-900);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-black);
+  margin-bottom: var(--space-4);
+  line-height: var(--leading-tight);
+  transition: all var(--transition-base);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.auto-card:hover .auto-model {
+  color: white;
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.6);
+}
+
+.auto-specs {
+  display: flex;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+  padding: var(--space-4) 0;
+  border-top: 2px solid rgba(168, 85, 247, 0.2);
+  border-bottom: 2px solid rgba(168, 85, 247, 0.2);
+}
+
+.spec-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-dark-700);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-medium);
+  transition: all var(--transition-base);
+}
+
+.spec-item svg {
+  color: var(--color-primary-400);
+  transition: transform var(--transition-base);
+  filter: drop-shadow(0 0 5px rgba(168, 85, 247, 0.4));
+}
+
+.auto-card:hover .spec-item svg {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.7));
+}
+
+.spec-item.price {
+  color: var(--color-dark-900);
+  font-weight: var(--font-bold);
+  font-size: var(--font-size-lg);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+}
+
+/* ========================================
+   VIEW BUTTON - NEON GLOW
+   ======================================== */
+.view-button {
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-black);
+  color: white;
+  background: var(--gradient-neon-purple);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: all var(--transition-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+  border: 2px solid rgba(168, 85, 247, 0.5);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.view-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform var(--transition-base);
+}
+
+.view-button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 30px rgba(236, 72, 153, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background-position: 100% 0;
+  border-color: var(--color-secondary-500);
+}
+
+.view-button:hover::before {
+  transform: translateX(100%);
+}
+
+.view-button svg {
+  transition: transform var(--transition-base);
+}
+
+.view-button:hover svg {
+  transform: translateX(5px);
+}
+
+.view-button:active {
+  transform: scale(0.98);
+}
+
+/* ========================================
+   NO RESULTS - NEON STYLE
+   ======================================== */
+.no-results {
+  text-align: center;
+  padding: var(--space-16) var(--space-8);
+  background: rgba(24, 24, 27, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-2xl);
+  box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.3),
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.2);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.no-results svg {
+  color: var(--color-dark-500);
+  margin-bottom: var(--space-6);
+  opacity: 0.6;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(168, 85, 247, 0.3));
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.no-results h3 {
+  color: var(--color-dark-900);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-2);
+  text-shadow: 0 0 15px rgba(168, 85, 247, 0.3);
+}
+
+.no-results p {
+  color: var(--color-dark-700);
+  font-size: var(--font-size-base);
+  margin-bottom: var(--space-2);
+}
+
+.no-results .suggestion {
+  color: var(--color-primary-400);
+  font-weight: var(--font-semibold);
+  margin-top: var(--space-4);
+  text-shadow: 0 0 10px rgba(168, 85, 247, 0.4);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+@media (max-width: 768px) {
+  .search-container {
+    padding: var(--space-8) var(--space-4);
+  }
+
+  .search-form {
+    flex-direction: column;
+    padding: var(--space-5);
+  }
+
+  .search-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .auto-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .auto-specs {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+@media (max-width: 480px) {
+  .search-input {
+    font-size: var(--font-size-sm);
+    padding-left: 3rem;
+  }
+
+  .auto-card {
+    padding: var(--space-4);
+  }
+
+  .auto-model {
+    font-size: var(--font-size-xl);
+  }
+}
